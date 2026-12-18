@@ -13,3 +13,59 @@
     --text-color-tertiary: var(--text-color-tertiary);
     --text-color-quarternary: var(--text-color-quarternary);
 }
+
+/* Text written in the CMS (blog posts, about page, project pages).
+   Mirrors the classes used on the hand-written pages. */
+/* Markdoc wraps the rendered document in an <article>. */
+.markdoc,
+.markdoc > article {
+    @apply flex flex-col gap-4;
+}
+
+.markdoc p,
+.markdoc ul,
+.markdoc ol,
+.markdoc blockquote {
+    @apply text-secondary text-xl font-normal text-pretty wrap-break-word hyphens-auto;
+}
+
+.markdoc h2 {
+    @apply text-primary mt-4 text-2xl font-semibold text-pretty;
+}
+
+.markdoc h3,
+.markdoc h4 {
+    @apply text-primary mt-2 text-xl font-semibold text-pretty;
+}
+
+.markdoc ul {
+    @apply list-disc pl-6;
+}
+
+.markdoc ol {
+    @apply list-decimal pl-6;
+}
+
+.markdoc blockquote {
+    @apply border-l-2 border-zinc-300 pl-4 italic;
+}
+
+.markdoc strong {
+    @apply text-primary font-semibold;
+}
+
+.markdoc code {
+    @apply rounded bg-zinc-100 px-1 font-mono text-base;
+}
+
+.markdoc pre {
+    @apply overflow-x-auto rounded-2xl bg-zinc-100 p-4 text-left text-sm leading-relaxed;
+}
+
+.markdoc pre code {
+    @apply bg-transparent p-0 text-sm;
+}
+
+.markdoc hr {
+    @apply my-4 border-zinc-300/80;
+}
