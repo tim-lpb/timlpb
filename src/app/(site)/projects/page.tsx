@@ -1,13 +1,16 @@
 import {Metadata} from "next";
 
 import {Section, ProjectCard} from "@/components/ComponentsList";
+import {getProjects} from "@/lib/content";
 
 export const metadata: Metadata = {
     title: "Projects",
     description: "Here I display some of the projects I worked on. I am always open to new opportunities and collaborations, so feel free to reach out if you want to connect or work on a project together!",
 };
 
-export default function Home() {
+export default async function Projects() {
+    const projects = await getProjects();
+
     return (
         <>
             <div className="flex flex-1 flex-col">
@@ -26,17 +29,17 @@ export default function Home() {
                         </Section>
 
                         <Section className="gap-8">
-
-                            {/* TODO: Big site for projects with stack, description, links to github and live demo, maybe even a blog post about the project */}
-                            {/* TODO: Put in external files for CMS readiness later and clearer structure*/}
-
-                            <ProjectCard
-                                href="/projects/portfolio"
-                                title="Portfolio Website"
-                                description="Portfolio you are currently on! A project to show my skills and passions"
-                                imageSrc="/img/timlpb.jpeg"
-                                imageAlt="Preview of Portfolio Website"
-                            />
+                            {/* Projects are managed in the CMS (/keystatic) and stored in content/projects */}
+                            {projects.map((project) => (
+                                <ProjectCard
+                                    key={project.slug}
+                                    href={`/projects/${project.slug}`}
+                                    title={project.title}
+                                    description={project.description}
+                                    imageSrc={project.image}
+                                    imageAlt={project.imageAlt}
+                                />
+                            ))}
                         </Section>
                     </div>
                 </div>

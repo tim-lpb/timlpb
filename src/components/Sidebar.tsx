@@ -38,6 +38,12 @@ export default function Sidebar({ open, setOpen }: SidebarProps) {
                             className="text-2xl font-semibold text-pretty text-quarternary hover:text-primary transition">
                             Projects
                         </Link>
+                        <Link
+                            href="/blog"
+                            onClick={() => setOpen(false)}
+                            className="text-2xl font-semibold text-pretty text-quarternary hover:text-primary transition">
+                            Blog
+                        </Link>
                     </Section>
 
                     <Section className="flex-row">

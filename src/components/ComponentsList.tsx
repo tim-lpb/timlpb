@@ -74,5 +74,31 @@ export function ProjectCard({
     );
 }
 
+type PostListItemProps = {
+    href: string;
+    title: string;
+    date: string;
+    summary?: string;
+    draft?: boolean;
+};
+
+export function PostListItem({ href, title, date, summary, draft = false }: PostListItemProps) {
+    return (
+        <Link href={href} className="group flex flex-col gap-1">
+            <p className="text-tertiary text-sm">
+                {date}
+                {draft && <span className="ml-2 rounded-full bg-zinc-100 px-2 py-0.5 text-xs">Draft</span>}
+            </p>
+            <h2 className="text-primary text-2xl font-semibold text-pretty underline decoration-transparent decoration-2 underline-offset-4 transition group-hover:decoration-[var(--text-color-quarternary)]">
+                {title}
+            </h2>
+            {summary && (
+                <p className="text-secondary text-l font-normal text-pretty wrap-break-word hyphens-auto">
+                    {summary}
+                </p>
+            )}
+        </Link>
+    );
+}
 
 {/* TODO: Add more components, e.g. projects block */}
