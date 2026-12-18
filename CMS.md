@@ -53,19 +53,20 @@ Zum Veröffentlichen das Häkchen bei *Draft* entfernen.
 So kannst du direkt auf timlpb.com schreiben. Jedes Speichern wird ein Commit auf `main`, und Vercel deployt danach automatisch.
 
 1. **GitHub-App anlegen (einmalig, lokal):**
-   - In `.env.local` die Zeile `NEXT_PUBLIC_KEYSTATIC_STORAGE=github` eintragen.
-   - `npm run dev` starten und <http://127.0.0.1:3000/keystatic> öffnen.
-   - Keystatic zeigt eine Setup-Seite. Dort einen App-Namen eingeben (z. B. `timlpb-cms`) und „Create GitHub App“ klicken.
-     GitHub fragt nach Bestätigung, danach schreibt Keystatic diese Variablen in `.env.local`:
+   - Im Projektordner (neben `package.json`) eine Datei `.env.local` mit der Zeile `NEXT_PUBLIC_KEYSTATIC_STORAGE=github` anlegen.
+   - `npm run dev` (neu) starten und <http://127.0.0.1:3000/keystatic> öffnen, dann „Log in with GitHub“ klicken.
+   - Keystatic zeigt die Setup-Seite. Bei „Deployed App URL“ `https://timlpb.com` eintragen, das Organisationsfeld leer lassen
+     und „Create GitHub App“ klicken. GitHub fragt nach einem App-Namen (z. B. `timlpb-cms`) und Bestätigung,
+     danach schreibt Keystatic diese Variablen in die Datei `.env`:
      `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`.
    - Die App nur auf das Repo `tim-lpb/timlpb` installieren, wenn GitHub danach fragt.
-2. **Callback-URL ergänzen:** Auf GitHub unter *Settings → Developer settings → GitHub Apps → (deine App)*
-   bei „Callback URL“ zusätzlich `https://timlpb.com/api/keystatic/github/oauth/callback` eintragen.
+2. **Callback-URL prüfen:** Auf GitHub unter *Settings → Developer settings → GitHub Apps → (deine App)*
+   sollte bei „Callback URL“ `https://timlpb.com/api/keystatic/github/oauth/callback` stehen. Falls nicht, ergänzen.
 3. **Variablen bei Vercel eintragen:** Im Vercel-Projekt unter *Settings → Environment Variables* die vier Werte aus
    `.env.local` plus `NEXT_PUBLIC_KEYSTATIC_STORAGE=github` hinzufügen (Environment: Production).
    Optional `KEYSTATIC_ALLOWED_USERS`, wenn mehr als `tim-lpb` rein darf.
 4. **Neu deployen** (z. B. „Redeploy“ in Vercel). Danach `https://timlpb.com/keystatic` öffnen und mit GitHub anmelden.
 
-`.env.local` wird nicht committet (steht in `.gitignore`). Das Client Secret und `KEYSTATIC_SECRET` niemals ins Repo schreiben.
+`.env` und `.env.local` werden nicht committet (`.env*` steht in `.gitignore`). Das Client Secret und `KEYSTATIC_SECRET` niemals ins Repo schreiben.
 
 Wenn du lokal weiter ohne GitHub arbeiten willst, die Zeile `NEXT_PUBLIC_KEYSTATIC_STORAGE=github` in `.env.local` wieder auskommentieren.
