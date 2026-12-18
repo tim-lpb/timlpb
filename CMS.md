@@ -63,7 +63,7 @@ So kannst du direkt auf timlpb.com schreiben. Jedes Speichern wird ein Commit au
 2. **Callback-URL prüfen:** Auf GitHub unter *Settings → Developer settings → GitHub Apps → (deine App)*
    sollte bei „Callback URL“ `https://timlpb.com/api/keystatic/github/oauth/callback` stehen. Falls nicht, ergänzen.
 3. **Variablen bei Vercel eintragen:** Im Vercel-Projekt unter *Settings → Environment Variables* die vier Werte aus
-   `.env.local` plus `NEXT_PUBLIC_KEYSTATIC_STORAGE=github` hinzufügen (Environment: Production).
+   `.env` plus `NEXT_PUBLIC_KEYSTATIC_STORAGE=github` hinzufügen (Environment: Production).
    Optional `KEYSTATIC_ALLOWED_USERS`, wenn mehr als `tim-lpb` rein darf.
 4. **Neu deployen** (z. B. „Redeploy“ in Vercel). Danach `https://timlpb.com/keystatic` öffnen und mit GitHub anmelden.
 
