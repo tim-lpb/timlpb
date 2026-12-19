@@ -20,7 +20,7 @@ export default function Sidebar({ open, setOpen }: SidebarProps) {
           ${open ? "translate-x-0" : "-translate-x-full"}
         `}
             >
-                <div className="p-6 pt-20 flex flex-col gap-6">
+                <div className="p-6 pt-20 flex h-full flex-col gap-6">
 
                     <Section>
                         <Link
@@ -49,7 +49,8 @@ export default function Sidebar({ open, setOpen }: SidebarProps) {
                         </Link>
                     </Section>
 
-                    <Section className="flex-row">
+                    {/* mt-auto pushes the icons to the bottom of the sidebar */}
+                    <Section className="mt-auto flex-row">
                         <SocialLinks />
                     </Section>
                 </div>
