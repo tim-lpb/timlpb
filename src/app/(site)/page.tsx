@@ -1,8 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 
 import {Section} from "@/components/ComponentsList";
-import { FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa";
+import SocialLinks from "@/components/SocialLinks";
 
 export default function Home() {
     return (
@@ -34,41 +33,7 @@ export default function Home() {
                         </Section>
 
                         <Section className="flex-row">
-                            <Link
-                                href="https://www.instagram.com/timlpb_/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="group -ml-1 p-2 inline-flex items-center"
-                            >
-                                <FaInstagram
-                                    size={28}
-                                    className="text-quarternary group-hover:text-primary select-none"
-                                />
-                            </Link>
-
-                            <Link
-                                href="https://www.linkedin.com/in/timlpb/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="group -ml-1 p-2 inline-flex items-center"
-                            >
-                                <FaLinkedin
-                                    size={28}
-                                    className="text-quarternary group-hover:text-primary select-none"
-                                />
-                            </Link>
-
-                            <Link
-                                href="https://github.com/tim-lpb"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="group -ml-1 p-2 inline-flex items-center"
-                            >
-                                <FaGithub
-                                    size={28}
-                                    className="text-quarternary group-hover:text-primary select-none"
-                                />
-                            </Link>
+                            <SocialLinks />
                         </Section>
                     </div>
                 </div>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import {Section} from "@/components/ComponentsList";
-import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
+import SocialLinks from "@/components/SocialLinks";
 
 interface SidebarProps {
     open: boolean;
@@ -12,7 +12,10 @@ interface SidebarProps {
 export default function Sidebar({ open, setOpen }: SidebarProps) {
     return (
         <>
-            <div
+            <nav
+                id="sidebar"
+                aria-label="Main menu"
+                inert={!open}
                 className={`fixed top-0 left-0 h-full w-80 bg-white shadow-md z-40 transform transition-transform duration-300 ease-in-out
           ${open ? "translate-x-0" : "-translate-x-full"}
         `}
@@ -47,44 +50,10 @@ export default function Sidebar({ open, setOpen }: SidebarProps) {
                     </Section>
 
                     <Section className="flex-row">
-                        <Link
-                            href="https://www.instagram.com/timlpb_/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group -ml-1 p-2 inline-flex items-center"
-                        >
-                            <FaInstagram
-                                size={28}
-                                className="text-quarternary group-hover:text-primary select-none"
-                            />
-                        </Link>
-
-                        <Link
-                            href="https://www.linkedin.com/in/timlpb/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group -ml-1 p-2 inline-flex items-center"
-                        >
-                            <FaLinkedin
-                                size={28}
-                                className="text-quarternary group-hover:text-primary select-none"
-                            />
-                        </Link>
-
-                        <Link
-                            href="https://github.com/tim-lpb"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group -ml-1 p-2 inline-flex items-center"
-                        >
-                            <FaGithub
-                                size={28}
-                                className="text-quarternary group-hover:text-primary select-none"
-                            />
-                        </Link>
+                        <SocialLinks />
                     </Section>
                 </div>
-            </div>
+            </nav>
 
             {open && (
                 <div

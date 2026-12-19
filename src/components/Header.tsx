@@ -48,6 +48,18 @@ export default function Header() {
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
 
+    // Close the menu with the Escape key
+    useEffect(() => {
+        if (!sidebarOpen) return;
+
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setSidebarOpen(false);
+        };
+
+        window.addEventListener("keydown", onKeyDown);
+        return () => window.removeEventListener("keydown", onKeyDown);
+    }, [sidebarOpen]);
+
     const showHeader = !hidden || hoverReveal || sidebarOpen;
 
     const scrollTop = () => {
@@ -83,8 +95,11 @@ export default function Header() {
 
                 <div className="flex items-center gap-2">
                     <button
-                        className="p-2 text-quaternary hover:text-primary transition"
+                        className="p-2 text-quarternary hover:text-primary transition"
                         onClick={() => setSidebarOpen(!sidebarOpen)}
+                        aria-label={sidebarOpen ? "Close menu" : "Open menu"}
+                        aria-expanded={sidebarOpen}
+                        aria-controls="sidebar"
                     >
                         {sidebarOpen ? <FaTimes size={24}/> : <FaBars size={24}/>}
                     </button>

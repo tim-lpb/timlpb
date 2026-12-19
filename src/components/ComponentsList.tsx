@@ -13,7 +13,7 @@ export function Section({ children, className = "" }: PropsWithChildren & { clas
 }
 
 const linkBodyClass =
-    "text-inherit underline decoration-[var(--text-color-quaternary)] decoration-2 underline-offset-2 break-words hover:text-[var(--text-color-primary)]";
+    "text-inherit underline decoration-[var(--text-color-quarternary)] decoration-2 underline-offset-2 break-words hover:text-[var(--text-color-primary)]";
 
 export function InlineLink({ href, children }: PropsWithChildren<{ href: string }>) {
     const isExternal = href.startsWith("http");

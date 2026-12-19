@@ -39,7 +39,10 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "timlpb",
     url: "/",
-  }
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({
