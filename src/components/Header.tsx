@@ -67,6 +67,7 @@ export default function Header() {
     };
 
     const handlePageClick = () => {
+        setSidebarOpen(false);
         if (!topLevelPage) return;
 
         if (isNestedPage) {
@@ -95,7 +96,7 @@ export default function Header() {
 
                 <div className="flex items-center gap-2">
                     <button
-                        className="p-2 text-quarternary hover:text-primary transition"
+                        className="p-2 text-primary transition"
                         onClick={() => setSidebarOpen(!sidebarOpen)}
                         aria-label={sidebarOpen ? "Close menu" : "Open menu"}
                         aria-expanded={sidebarOpen}
@@ -110,6 +111,7 @@ export default function Header() {
                                 <Link
                                     href="/"
                                     onClick={(e) => {
+                                        setSidebarOpen(false);
                                         if (topLevelPage === "/") {
                                             e.preventDefault();
                                             scrollTop();
